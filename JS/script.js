@@ -1,7 +1,7 @@
 // --- Configuration ---
 const defaultSettings = {
     blur: 15, saturation: 180, transparency: 0.25, glassColor: "#ffffff",
-    width: 350, height: 220, radius: 20, outline: 1,
+    width: 268, height: 156, radius: 38, outline: 1,
     isLightText: true, isSpotlight: false, activeBgIndex: -1
 };
 let state = { ...defaultSettings };

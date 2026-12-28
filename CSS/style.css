@@ -10,21 +10,28 @@ body {
     padding: 16px;
 }
 
+/* App Container */
 .container {
     display: flex;
     flex-direction: column;
     gap: 16px;
     width: 100%;
     max-width: 1100px;
-    background: var(--surface-container-low);
+
 }
 
+/* Header */
 .container-header {
     width: 100%;
     display: flex;
     flex-direction: column;
-    position: relative;
     gap: 16px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .header-title {
@@ -34,11 +41,8 @@ body {
 }
 
 .reset-btn {
-    position: absolute;
     width: 36px;
     height: 36px;
-    top: 4px;
-    right: 4px;
     box-shadow: 0 0 1px 1px var(--outline-variant) inset;
     background-color: var(--surface-container-low);
     border: none;
@@ -46,7 +50,214 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
+
+.reset-btn:hover {
+    background-color: var(--surface-container-high);
+}
+
+.quick-presets {
+    width: 100%;
+    height: auto;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: var(--full);
+    box-shadow: inset 0 0 0 1px var(--outline-variant);
+    background-color: var(--surface-container);
+}
+
+.preset {
+    color: var(--on-surface-variant);
+    width: 80px;
+    height: 24px;
+    padding: 4px 20px;
+    text-align: center;
+    border: none;
+    background-color: inherit;
+    border-radius: var(--full);
+}
+
+.preset:hover {
+    color: var(--on-primary-container);
+    background-color: var(--primary-container);
+
+}
+
+/* Preview Area */
+.preview-area {
+    position: relative;
+    background: linear-gradient(45deg, #FF3CAC 0%, #784BA0 50%, #2B86C5 100%);
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--xl);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 240px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--outline-variant);
+    padding: 41px 16px;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.8;
+}
+
+.shape-1 {
+    width: 150px;
+    height: 150px;
+    background: #ff0080;
+    top: 10%;
+    left: 10%;
+}
+
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    background: #7928ca;
+    bottom: 10%;
+    right: 10%;
+}
+
+/*  Glass Card Styles  */
+.glass-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px 24px;
+    box-shadow: 0 0px 0px 3px rgba(255, 255, 255, 0.3);
+    transition: all 0.1s ease;
+    overflow: hidden;
+
+    /* Variables for mouse position (Spotlight) */
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+/* Spotlight Effect Pseudo-element */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y),
+            rgba(255, 255, 255, 0.15),
+            transparent 40%);
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+/* Activate Spotlight on Hover */
+.glass-card.interactive:hover::before {
+    opacity: 1;
+}
+
+.glass-card h4 {
+    margin-bottom: 10px;
+    z-index: 3;
+}
+
+.glass-card p {
+    opacity: 0.8;
+    z-index: 3;
+}
+
+/* Control Section */
+
+.control-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Toggle Container */
+.toggle-container,
+.material-container {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--xl);
+    background-color: #ffffff;
+    gap: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 0px 1px rgba(255, 255, 255, 0.8) inset, 0 4px 12px -4px rgba(24, 28, 35, 0.05), inset 0 0 0 1px rgba(192, 198, 214, 0.7);
+}
+
+/* --- Toggles --- */
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    margin-bottom: 5px;
+
+}
+
+.hr-line {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(192, 198, 214, 0.5);
+}
+
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: var(--accent);
+}
+
+input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+/* Material Properties */
 
 /* --- Left Panel: Controls --- */
 .controls-panel {
@@ -193,62 +404,7 @@ input[type="color"] {
     border-radius: 5px;
 }
 
-/* --- Toggles --- */
-.toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 5px;
-}
 
-.toggle-label {
-    font-size: 0.95rem;
-}
-
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 40px;
-    height: 20px;
-}
-
-.switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-.slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #ccc;
-    transition: .4s;
-    border-radius: 24px;
-}
-
-.slider:before {
-    position: absolute;
-    content: "";
-    height: 16px;
-    width: 16px;
-    left: 2px;
-    bottom: 2px;
-    background-color: white;
-    transition: .4s;
-    border-radius: 50%;
-}
-
-input:checked+.slider {
-    background-color: var(--accent);
-}
-
-input:checked+.slider:before {
-    transform: translateX(20px);
-}
 
 /* --- Background Management --- */
 .bg-presets {
@@ -320,92 +476,6 @@ input:checked+.slider:before {
     gap: 20px;
 }
 
-.preview-area {
-    position: relative;
-    background: linear-gradient(45deg, #FF3CAC 0%, #784BA0 50%, #2B86C5 100%);
-    background-size: cover;
-    background-position: center;
-    border-radius: 16px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 400px;
-    overflow: hidden;
-}
-
-.shape {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(30px);
-    opacity: 0.8;
-}
-
-.shape-1 {
-    width: 150px;
-    height: 150px;
-    background: #ff0080;
-    top: 10%;
-    left: 10%;
-}
-
-.shape-2 {
-    width: 200px;
-    height: 200px;
-    background: #7928ca;
-    bottom: 10%;
-    right: 10%;
-}
-
-/* --- Glass Card Styles --- */
-.glass-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 30px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-    transition: all 0.1s ease;
-    overflow: hidden;
-
-    /* Variables for mouse position (Spotlight) */
-    --mouse-x: 50%;
-    --mouse-y: 50%;
-}
-
-/* Spotlight Effect Pseudo-element */
-.glass-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y),
-            rgba(255, 255, 255, 0.15),
-            transparent 40%);
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-}
-
-/* Activate Spotlight on Hover */
-.glass-card.interactive:hover::before {
-    opacity: 1;
-}
-
-.glass-card h4 {
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-    z-index: 3;
-}
-
-.glass-card p {
-    font-size: 1rem;
-    opacity: 0.8;
-    z-index: 3;
-}
 
 /* --- Code Output Block --- */
 .code-container {

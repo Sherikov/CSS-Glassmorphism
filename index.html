@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Reddit+Mono:wght@200..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap"
       rel="stylesheet"
     />
 
@@ -22,92 +22,118 @@
   </head>
   <body>
     <main class="container">
+      <!-- App Container -->
+
+      <!-- Header-->
       <header class="container-header">
-        <div class="header-title">
-          <img
-            src="./icons/header-icon.svg"
-            type="image/svg+xml"
-            alt="header icon"
-            width="24"
-            height="24"
-          />
-          <h1 class="headline-lg">Glass Settings</h1>
+        <div class="header-content">
+          <div class="header-title">
+            <img
+              src="./icons/header-icon.svg"
+              type="image/svg+xml"
+              alt="header icon"
+              width="24"
+              height="24"
+            />
+            <h1 class="headline-lg">Glass Settings</h1>
+          </div>
+          <button class="reset-btn">
+            <svg
+              width="16"
+              height="19"
+              viewBox="0 0 16 19"
+              fill="inherit"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6.99999 18.45C4.98332 18.2 3.31249 17.3208 1.98749 15.8125C0.66249 14.3042 -9.53674e-06 12.5333 -9.53674e-06 10.5C-9.53674e-06 9.4 0.216657 8.34583 0.64999 7.3375C1.08332 6.32917 1.69999 5.45 2.49999 4.7L3.92499 6.125C3.29166 6.69167 2.81249 7.35 2.48749 8.1C2.16249 8.85 1.99999 9.65 1.99999 10.5C1.99999 11.9667 2.46666 13.2625 3.39999 14.3875C4.33332 15.5125 5.53332 16.2 6.99999 16.45V18.45ZM8.99999 18.45V16.45C10.45 16.1833 11.6458 15.4917 12.5875 14.375C13.5292 13.2583 14 11.9667 14 10.5C14 8.83333 13.4167 7.41667 12.25 6.25C11.0833 5.08333 9.66666 4.5 7.99999 4.5H7.92499L9.02499 5.6L7.62499 7L4.12499 3.5L7.62499 0L9.02499 1.4L7.92499 2.5H7.99999C10.2333 2.5 12.125 3.275 13.675 4.825C15.225 6.375 16 8.26667 16 10.5C16 12.5167 15.3375 14.2792 14.0125 15.7875C12.6875 17.2958 11.0167 18.1833 8.99999 18.45Z"
+                fill="#181C23"
+              />
+            </svg>
+          </button>
         </div>
-        <button class="reset-btn">
-          <img
-            src="./icons/reset.svg"
-            alt="reset"
-            width="24"
-            height="24"
-            type="image/svg+xml"
-          />
-        </button>
+
+        <!-- Presets-->
         <div class="quick-presets">
-          <button class="preset" id="liquid">Liquid</button>
-          <button class="preset" id="frosted">Frosted</button>
-          <button class="preset" id="crystal">Crystal</button>
-          <button class="preset" id="smoked">Smoked</button>
+          <button class="preset label-sm" id="liquid">Liquid</button>
+          <button class="preset label-sm" id="frosted">Frosted</button>
+          <button class="preset label-sm" id="crystal">Crystal</button>
+          <button class="preset label-sm" id="smoked">Smoked</button>
         </div>
       </header>
 
-      <section>
-        <div class="preview-area" id="preview-area">
-          <div class="shape shape-1"></div>
-          <div class="shape shape-2"></div>
+      <!-- Preview Area-->
+      <section class="preview-area" id="preview-area">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
 
-          <div class="glass-card" id="glass-card">
-            <h4>Spotlight</h4>
-            <p>Hover over me to see the spotlight effect.</p>
-          </div>
+        <div class="glass-card" id="glass-card">
+          <h4 class="headline-md">Spotlight</h4>
+          <p class="body-md">Hover over me to see the spotlight effect.</p>
         </div>
       </section>
 
-      <section>
-        <div class="toggle-row">
-          <span class="toggle-label">Dark Text / Light Text</span>
-          <label class="switch">
-            <input type="checkbox" id="text-color-toggle" />
-            <span class="slider"></span>
-          </label>
+      <!-- Control Seciton-->
+      <section class="control-section">
+        <!-- Toggle -->
+        <div class="toggle-container">
+          <div class="toggle-row">
+            <span class="body-md">Dark Text / Light Text</span>
+            <label class="switch">
+              <input type="checkbox" id="text-color-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <span class="hr-line"></span>
+          <div class="toggle-row">
+            <span class="body-md">Interactive Spotlight (Hover)</span>
+            <label class="switch">
+              <input type="checkbox" id="spotlight-toggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
         </div>
 
-        <div class="toggle-row">
-          <span class="toggle-label">✨ Interactive Spotlight (Hover)</span>
-          <label class="switch">
-            <input type="checkbox" id="spotlight-toggle" />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <h3>Material Properties</h3>
-        <div class="control-group">
-          <div class="control-header">
-            <label>Blur</label><span id="blur-val">15px</span>
+        <div class="material-container">
+          <h3 class="title-sm">Material Properties</h3>
+          <div class="control-group">
+            <div class="control-header">
+              <label class="label-lg">Blur</label
+              ><span class="mono-sm" id="blur-val">15px</span>
+            </div>
+            <input type="range" id="blur" min="0" max="50" value="15" />
           </div>
-          <input type="range" id="blur" min="0" max="50" value="15" />
-        </div>
-        <div class="control-group">
-          <div class="control-header">
-            <label>Saturation</label><span id="saturation-val">180%</span>
+          <div class="control-group">
+            <div class="control-header">
+              <label class="label-lg">Saturation</label
+              ><span class="mono-sm" id="saturation-val">180%</span>
+            </div>
+            <input
+              type="range"
+              id="saturation"
+              min="100"
+              max="300"
+              value="180"
+            />
           </div>
-          <input type="range" id="saturation" min="100" max="300" value="180" />
-        </div>
-        <div class="control-group">
-          <div class="control-header">
-            <label>Transparency</label><span id="transparency-val">0.2</span>
+          <div class="control-group">
+            <div class="control-header">
+              <label class="label-lg">Transparency</label
+              ><span class="mono-sm" id="transparency-val">0.2</span>
+            </div>
+            <input
+              type="range"
+              id="transparency"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.2"
+            />
           </div>
-          <input
-            type="range"
-            id="transparency"
-            min="0"
-            max="1"
-            step="0.01"
-            value="0.2"
-          />
-        </div>
-        <div class="control-group">
-          <label>Glass Color</label>
-          <input type="color" id="glass-color" value="#ffffff" />
+          <div class="control-group">
+            <label class="label-lg">Glass Color</label>
+            <input type="color" id="glass-color" value="#ffffff" />
+          </div>
         </div>
 
         <h3>Dimensions</h3>
