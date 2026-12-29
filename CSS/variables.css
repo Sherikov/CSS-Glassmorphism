@@ -56,6 +56,7 @@
     --background: #F9F9FF;
     --on-background: #181C23;
     --surface: #F9F9FF;
+    --surface-container-lowest: #FFFFFF;
     --surface-container-low: #F1F3FE;
     --surface-container: #EBEDF8;
     --surface-container-high: #E5E8F2;
@@ -137,7 +138,7 @@
 
 .title-sm {
     font-family: "Instrument Sans";
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     line-height: 18px;
     letter-spacing: 0.2px;

@@ -47,7 +47,7 @@
             >
               <path
                 d="M6.99999 18.45C4.98332 18.2 3.31249 17.3208 1.98749 15.8125C0.66249 14.3042 -9.53674e-06 12.5333 -9.53674e-06 10.5C-9.53674e-06 9.4 0.216657 8.34583 0.64999 7.3375C1.08332 6.32917 1.69999 5.45 2.49999 4.7L3.92499 6.125C3.29166 6.69167 2.81249 7.35 2.48749 8.1C2.16249 8.85 1.99999 9.65 1.99999 10.5C1.99999 11.9667 2.46666 13.2625 3.39999 14.3875C4.33332 15.5125 5.53332 16.2 6.99999 16.45V18.45ZM8.99999 18.45V16.45C10.45 16.1833 11.6458 15.4917 12.5875 14.375C13.5292 13.2583 14 11.9667 14 10.5C14 8.83333 13.4167 7.41667 12.25 6.25C11.0833 5.08333 9.66666 4.5 7.99999 4.5H7.92499L9.02499 5.6L7.62499 7L4.12499 3.5L7.62499 0L9.02499 1.4L7.92499 2.5H7.99999C10.2333 2.5 12.125 3.275 13.675 4.825C15.225 6.375 16 8.26667 16 10.5C16 12.5167 15.3375 14.2792 14.0125 15.7875C12.6875 17.2958 11.0167 18.1833 8.99999 18.45Z"
-                fill="#181C23"
+                fill="currentColor"
               />
             </svg>
           </button>
@@ -76,7 +76,7 @@
       <!-- Control Seciton-->
       <section class="control-section">
         <!-- Toggle -->
-        <div class="toggle-container">
+        <div class="control-container">
           <div class="toggle-row">
             <span class="body-md">Dark Text / Light Text</span>
             <label class="switch">
@@ -94,19 +94,20 @@
           </div>
         </div>
 
-        <div class="material-container">
+        <!-- Material -->
+        <div class="control-container">
           <h3 class="title-sm">Material Properties</h3>
           <div class="control-group">
             <div class="control-header">
-              <label class="label-lg">Blur</label
-              ><span class="mono-sm" id="blur-val">15px</span>
+              <label class="label-lg">Blur</label>
+              <span class="mono-sm" id="blur-val">15px</span>
             </div>
             <input type="range" id="blur" min="0" max="50" value="15" />
           </div>
           <div class="control-group">
             <div class="control-header">
-              <label class="label-lg">Saturation</label
-              ><span class="mono-sm" id="saturation-val">180%</span>
+              <label class="label-lg">Saturation</label>
+              <span class="mono-sm" id="saturation-val">180%</span>
             </div>
             <input
               type="range"
@@ -118,8 +119,8 @@
           </div>
           <div class="control-group">
             <div class="control-header">
-              <label class="label-lg">Transparency</label
-              ><span class="mono-sm" id="transparency-val">0.2</span>
+              <label class="label-lg">Transparency</label>
+              <span class="mono-sm" id="transparency-val">0.2</span>
             </div>
             <input
               type="range"
@@ -131,65 +132,114 @@
             />
           </div>
           <div class="control-group">
-            <label class="label-lg">Glass Color</label>
+            <div class="control-header">
+              <label class="label-lg">Glass Color</label>
+              <span class="mono-sm" id="color-value">rgb(255,255,255)</span>
+            </div>
             <input type="color" id="glass-color" value="#ffffff" />
           </div>
         </div>
 
-        <h3>Dimensions</h3>
-        <div class="control-group">
-          <div class="control-header">
-            <label>Width</label><span id="width-val">300px</span>
+        <!-- Dimensions -->
+        <div class="control-container">
+          <h3 class="title-sm">Dimensions</h3>
+          <div class="control-group">
+            <div class="control-header">
+              <label class="label-lg">Width</label>
+              <span class="mono-sm" id="width-val">300px</span>
+            </div>
+            <input type="range" id="width" min="200" max="600" value="300" />
           </div>
-          <input type="range" id="width" min="200" max="600" value="300" />
-        </div>
-        <div class="control-group">
-          <div class="control-header">
-            <label>Height</label><span id="height-val">200px</span>
+          <div class="control-group">
+            <div class="control-header">
+              <label class="label-lg">Height</label>
+              <span class="mono-sm" id="height-val">200px</span>
+            </div>
+            <input type="range" id="height" min="150" max="500" value="200" />
           </div>
-          <input type="range" id="height" min="150" max="500" value="200" />
-        </div>
-        <div class="control-group">
-          <div class="control-header">
-            <label>Radius</label><span id="radius-val">20px</span>
+          <div class="control-group">
+            <div class="control-header">
+              <label class="label-lg">Radius</label>
+              <span class="mono-sm" id="radius-val">20px</span>
+            </div>
+            <input type="range" id="radius" min="0" max="50" value="20" />
           </div>
-          <input type="range" id="radius" min="0" max="50" value="20" />
-        </div>
-        <div class="control-group">
-          <div class="control-header">
-            <label>Outline</label><span id="outline-val">1px</span>
+          <div class="control-group">
+            <div class="control-header">
+              <label class="label-lg">Outline</label>
+              <span class="mono-sm" id="outline-val">1px</span>
+            </div>
+            <input
+              type="range"
+              id="outline"
+              min="0"
+              max="5"
+              step="0.5"
+              value="1"
+            />
           </div>
-          <input
-            type="range"
-            id="outline"
-            min="0"
-            max="5"
-            step="0.5"
-            value="1"
-          />
         </div>
 
-        <h3>Background</h3>
-        <div class="bg-presets">
-          <button class="bg-btn bg-1"></button>
-          <button class="bg-btn bg-2"></button>
-          <button class="bg-btn bg-3"></button>
-          <button class="bg-btn bg-4"></button>
-        </div>
-        <div class="custom-bg-upload">
-          <label for="bg-file-input">📁 Upload Image</label>
-          <input
-            type="file"
-            id="bg-file-input"
-            accept="image/png, image/jpeg"
-          />
+        <!-- Background -->
+        <div class="control-container">
+          <h3 class="title-sm">Background</h3>
+          <div class="bg-presets">
+            <button class="bg-btn bg-1"></button>
+            <button class="bg-btn bg-2"></button>
+            <button class="bg-btn bg-3"></button>
+            <button class="bg-btn bg-4"></button>
+          </div>
+          <div class="custom-bg-upload">
+            <label class="label-lg" for="bg-file-input">
+              <svg
+                width="22"
+                height="16"
+                viewBox="0 0 22 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.00001 16C1.45001 16 0.979172 15.8042 0.587506 15.4125C0.195839 15.0208 5.48363e-06 14.55 5.48363e-06 14V2C5.48363e-06 1.45 0.195839 0.979167 0.587506 0.5875C0.979172 0.195833 1.45001 0 2.00001 0H8.00001L10 2H18C18.55 2 19.0208 2.19583 19.4125 2.5875C19.8042 2.97917 20 3.45 20 4H9.17501L7.17501 2H2.00001V2V2V14V14V14L4.40001 6H21.5L18.925 14.575C18.7917 15.0083 18.5458 15.3542 18.1875 15.6125C17.8292 15.8708 17.4333 16 17 16H2.00001ZM4.10001 14H17L18.8 8H5.90001L4.10001 14ZM4.10001 14L5.90001 8V8L4.10001 14V14ZM2.00001 4V2V2V2V2V4V4Z"
+                  fill="currentColor"
+                />
+              </svg>
+              Upload Image</label
+            >
+            <input
+              type="file"
+              id="bg-file-input"
+              accept="image/png, image/jpeg"
+            />
+          </div>
         </div>
       </section>
 
+      <!-- Code Output-->
       <section>
-        <div class="code-container">
-          <button class="copy-btn" id="copy-btn">Copy CSS</button>
-          <div class="code-output" id="css-code"></div>
+        <div class="control-container code-container">
+          <div class="btn-container">
+            <div class="css-tailwind-toggle">
+              <button class="btn-toggle">CSS</button>
+              <button class="btn-toggle">Tailwind</button>
+            </div>
+            <button class="copy-btn" id="copy-btn">
+              <svg
+                width="17"
+                height="20"
+                viewBox="0 0 17 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M6.00001 16C5.45001 16 4.97917 15.8042 4.58751 15.4125C4.19584 15.0208 4.00001 14.55 4.00001 14V2C4.00001 1.45 4.19584 0.979167 4.58751 0.5875C4.97917 0.195833 5.45001 0 6.00001 0H15C15.55 0 16.0208 0.195833 16.4125 0.5875C16.8042 0.979167 17 1.45 17 2V14C17 14.55 16.8042 15.0208 16.4125 15.4125C16.0208 15.8042 15.55 16 15 16H6.00001ZM6.00001 14H15V14V14V2V2V2H6.00001V2V2V14V14V14ZM2.00001 20C1.45001 20 0.979172 19.8042 0.587506 19.4125C0.195839 19.0208 5.48363e-06 18.55 5.48363e-06 18V4H2.00001V18V18V18H13V20H2.00001ZM6.00001 14V14V14V2V2V2V2V2V2V14V14V14V14Z"
+                  fill="currentColor"
+                />
+              </svg>
+              Copy CSS
+            </button>
+          </div>
+
+          <div class="code-output mono-md" id="css-code"></div>
         </div>
       </section>
     </main>
