@@ -89,7 +89,8 @@ body {
     border-radius: var(--full);
 }
 
-.preset:hover {
+.preset:hover,
+.preset.active {
     color: var(--on-primary-container);
     background-color: var(--primary-container);
 
@@ -488,6 +489,7 @@ input[type="color"] {
     border-radius: var(--full);
 }
 
+.btn-toggle.active, 
 .btn-toggle:hover {
     color: var(--on-primary-container);
     background-color: var(--primary-container);
